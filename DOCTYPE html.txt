@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoostLab PH - Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h1>🚀 BoostLab PH</h1>
+  <button onclick="logout()">Logout</button>
+</nav>
+
+<div class="hero">
+  <h2>Welcome, <span id="usernameDisplay"></span>!</h2>
+</div>
+
+<div class="services">
+  <div class="card">
+    <h3>Facebook Followers</h3>
+    <p class="price">1k = ₱99</p>
+    <button onclick="selectService('Facebook Followers')">Order</button>
+  </div>
+  <div class="card">
+    <h3>TikTok Followers</h3>
+    <p class="price">1k = ₱120</p>
+    <button onclick="selectService('TikTok Followers')">Order</button>
+  </div>
+  <div class="card">
+    <h3>Instagram Followers</h3>
+    <p class="price">1k = ₱110</p>
+    <button onclick="selectService('Instagram Followers')">Order</button>
+  </div>
+</div>
+
+<div class="form-container" id="orderForm">
+  <h2>Place Your Order</h2>
+  <form id="orderFormElement">
+    <input type="text" id="link" placeholder="Paste Link Here" required>
+    <input type="number" id="quantity" placeholder="Quantity" required>
+    <input type="text" id="tipCode" placeholder="Partner/Tip Code (Optional)">
+    <button type="submit">Submit Order</button>
+  </form>
+
+  <div class="gcash-instructions">
+    <h3>Payment Instructions (GCash)</h3>
+    <p>Send payment to <strong>09123456789</strong> with your name & service as reference</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

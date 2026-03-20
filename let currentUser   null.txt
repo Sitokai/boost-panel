@@ -1,0 +1,63 @@
+let currentUser = null;
+
+function showTab(tab) {
+  document.getElementById('loginForm').style.display = tab==='login'?'block':'none';
+  document.getElementById('registerForm').style.display = tab==='register'?'block':'none';
+}
+
+// Simulated Users database
+let usersDB = [];
+
+document.getElementById('registerForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const username = document.getElementById('regUser').value;
+  const password = document.getElementById('regPass').value;
+  const tip = document.getElementById('regTip').value;
+
+  if(usersDB.find(u=>u.username===username)){
+    alert("Username already exists!");
+    return;
+  }
+
+  usersDB.push({username,password,tip});
+  alert("Registered successfully!");
+  showTab('login');
+});
+
+document.getElementById('loginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const username = document.getElementById('loginUser').value;
+  const password = document.getElementById('loginPass').value;
+
+  const user = usersDB.find(u=>u.username===username && u.password===password);
+  if(user){
+    currentUser = user;
+    alert("Login successful! Redirecting to dashboard...");
+    // window.location.href = 'dashboard.html'; // uncomment when files are live
+  } else {
+    alert("Invalid credentials");
+  }
+});
+
+// Order functionality
+function selectService(service){
+  document.getElementById('orderForm').scrollIntoView({behavior:'smooth'});
+  alert(`Selected service: ${service}`);
+}
+
+document.getElementById('orderFormElement').addEventListener('submit', function(e){
+  e.preventDefault();
+  if(!currentUser){ alert("Login first!"); return; }
+
+  const link = document.getElementById('link').value;
+  const quantity = document.getElementById('quantity').value;
+  const tipCode = document.getElementById('tipCode').value;
+
+  alert(`Order received!\nUser: ${currentUser.username}\nService link: ${link}\nQuantity: ${quantity}\nTip code: ${tipCode}\nPlease pay via GCash.`);
+});
+
+function logout(){
+  currentUser = null;
+  alert("Logged out!");
+  // window.location.href = 'index.html'; // uncomment when files are live
+}

@@ -1,0 +1,53 @@
+body, h1, h2, h3, p, input, select, button {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#0f172a,#020617);
+  color: white;
+}
+nav {
+  background: #020617;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav h1 { margin: 0; }
+nav button {
+  background: #22c55e;
+  border: none;
+  padding: 8px 15px;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.container {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+  background: #1e293b;
+  border-radius: 12px;
+}
+.tabs { display: flex; justify-content: space-around; margin-bottom: 15px; }
+.tabs button {
+  background: #334155;
+  border: none;
+  padding: 10px;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.tabs button:hover { background: #22c55e; }
+form input, form button { width: 100%; padding: 10px; margin: 8px 0; border-radius: 5px; border: none; }
+form button { background: #22c55e; cursor: pointer; }
+.hero { text-align: center; padding: 20px; }
+.services { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 15px; padding: 20px; }
+.card { background: #1e293b; padding: 20px; border-radius: 12px; text-align: center; transition: 0.3s; }
+.card:hover { transform: scale(1.05); background: #334155; }
+.price { color: #22c55e; font-size: 18px; margin: 10px 0; }
+.card button { background: #22c55e; border: none; padding: 10px; color: white; border-radius: 5px; cursor: pointer; }
+.form-container { padding: 20px; }
+.gcash-instructions { background: #1e293b; padding: 15px; border-radius: 10px; margin-top: 15px; }
